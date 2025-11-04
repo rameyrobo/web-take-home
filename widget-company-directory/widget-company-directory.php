@@ -105,13 +105,98 @@ function widget_directory_build_notice() {
 
 
 /**
+ * Register the Company Custom Post Type
+ */
+function widget_directory_register_company_cpt() {
+    $labels = array(
+        'name'               => 'Companies',
+        'singular_name'      => 'Company',
+        'menu_name'          => 'Widget Companies',
+        'add_new'            => 'Add New',
+        'add_new_item'       => 'Add New Company',
+        'edit_item'          => 'Edit Company',
+        'new_item'           => 'New Company',
+        'view_item'          => 'View Company',
+        'search_items'       => 'Search Companies',
+        'not_found'          => 'No companies found',
+        'not_found_in_trash' => 'No companies found in trash',
+    );
+
+    $args = array(
+        'labels'              => $labels,
+        'public'              => true,
+        'has_archive'         => true,
+        'publicly_queryable'  => true,
+        'show_ui'             => true,
+        'show_in_menu'        => true,
+        'show_in_rest'        => true, // Enable Gutenberg editor
+        'menu_icon'           => 'dashicons-building',
+        'supports'            => array( 'title', 'editor', 'custom-fields' ),
+        'rewrite'             => array( 'slug' => 'companies' ),
+        'capability_type'     => 'post',
+    );
+
+    register_post_type( 'company', $args );
+}
+add_action( 'init', 'widget_directory_register_company_cpt' );
+
+/**
+ * Register custom meta fields for companies
+ */
+function widget_directory_register_company_meta() {
+    register_post_meta( 'company', 'rating', array(
+        'type'         => 'integer',
+        'single'       => true,
+        'show_in_rest' => true,
+        'default'      => 0,
+    ) );
+
+    register_post_meta( 'company', 'benefits', array(
+        'type'         => 'array',
+        'single'       => true,
+        'show_in_rest' => array(
+            'schema' => array(
+                'type'  => 'array',
+                'items' => array( 'type' => 'string' ),
+            ),
+        ),
+        'default'      => array(),
+    ) );
+
+    register_post_meta( 'company', 'cons', array(
+        'type'         => 'array',
+        'single'       => true,
+        'show_in_rest' => array(
+            'schema' => array(
+                'type'  => 'array',
+                'items' => array( 'type' => 'string' ),
+            ),
+        ),
+        'default'      => array(),
+    ) );
+
+    register_post_meta( 'company', 'has_free_trial', array(
+        'type'         => 'boolean',
+        'single'       => true,
+        'show_in_rest' => true,
+        'default'      => false,
+    ) );
+}
+add_action( 'init', 'widget_directory_register_company_meta' );
+
+/**
  * Initialize the plugin
  */
 function run_widget_company_directory() {
-    // TODO: Initialize your plugin functionality here
-    // Load your classes, register custom post types, etc.
-
-    // Example: Load the Company class
-    // require_once WIDGET_COMPANY_DIRECTORY_PLUGIN_DIR . 'includes/class-company.php';
+    // Load the Company class
+    require_once WIDGET_COMPANY_DIRECTORY_PLUGIN_DIR . 'includes/class-company.php';
+    
+    // Load the importer
+    require_once WIDGET_COMPANY_DIRECTORY_PLUGIN_DIR . 'includes/class-importer.php';
+    
+    // Initialize WP-CLI command if available
+    if ( defined( 'WP_CLI' ) && WP_CLI ) {
+        require_once WIDGET_COMPANY_DIRECTORY_PLUGIN_DIR . 'includes/class-cli-commands.php';
+    }
 }
 add_action( 'plugins_loaded', 'run_widget_company_directory' );
