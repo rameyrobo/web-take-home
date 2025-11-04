@@ -115,27 +115,40 @@ function widget_directory_register_blocks() {
 add_action( 'init', 'widget_directory_register_blocks' );
 
 /**
- * Render callback for the company list block.
+ * Render the Company List block on the frontend.
  *
- * Server-side renders the company list based on block attributes.
+ * Server-side rendering callback that outputs HTML for the company list block.
+ * Displays selected companies in either grid or list layout with configurable
+ * display options for rating, benefits, cons, and free trial badge.
  *
  * @since 1.0.0
- * @param array $attributes Block attributes.
- * @return string Rendered HTML.
+ * @param array $attributes Block attributes from the editor.
+ * @return string HTML markup for the company list.
  */
 function widget_directory_render_company_list_block( $attributes ) {
-	$selected_companies = isset( $attributes['selectedCompanies'] ) ? $attributes['selectedCompanies'] : array();
-	$display_mode       = isset( $attributes['displayMode'] ) ? $attributes['displayMode'] : 'grid';
-	$show_rating        = isset( $attributes['showRating'] ) ? $attributes['showRating'] : true;
-	$show_benefits      = isset( $attributes['showBenefits'] ) ? $attributes['showBenefits'] : true;
-	$show_cons          = isset( $attributes['showCons'] ) ? $attributes['showCons'] : true;
-	$show_free_trial    = isset( $attributes['showFreeTrial'] ) ? $attributes['showFreeTrial'] : true;
+	$selected_companies = $attributes['selectedCompanies'] ?? array();
+	$display_mode       = $attributes['displayMode'] ?? 'grid';
+	$show_rating        = $attributes['showRating'] ?? true;
+	$show_benefits      = $attributes['showBenefits'] ?? true;
+	$show_cons          = $attributes['showCons'] ?? true;
+	$show_free_trial    = $attributes['showFreeTrial'] ?? true;
 
 	if ( empty( $selected_companies ) ) {
 		return '<div class="company-list-empty">' . esc_html__( 'No companies selected.', 'widget-company-directory' ) . '</div>';
 	}
 
-	// Start output buffering.
+	/**
+	 * Add soft hyphens to long words for better text wrapping.
+	 *
+	 * @param string $text The text to process.
+	 * @return string Text with soft hyphens inserted.
+	 */
+	$add_soft_hyphens = function( $text ) {
+		// Add soft hyphens before capital letters in CamelCase words
+		$text = preg_replace( '/([a-z])([A-Z])/', '$1&shy;$2', $text );
+		return $text;
+	};
+
 	ob_start();
 	?>
 	<div class="company-list company-list--<?php echo esc_attr( $display_mode ); ?>">
@@ -154,7 +167,7 @@ function widget_directory_render_company_list_block( $attributes ) {
 			?>
 			<div class="company-card">
 				<div class="company-card__header">
-					<h3 class="company-card__name"><?php echo esc_html( $company->post_title ); ?></h3>
+					<h3 class="company-card__name"><?php echo wp_kses_post( $add_soft_hyphens( $company->post_title ) ); ?></h3>
 					<?php if ( $show_rating && $rating ) : ?>
 						<div class="company-card__rating">
 							<span class="company-card__rating-stars">
