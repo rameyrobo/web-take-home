@@ -101,9 +101,10 @@ function widget_directory_register_blocks() {
 		register_block_type(
 			'widget-directory/company-list',
 			array(
-				'editor_script' => 'widget-company-directory-block-editor',
-				'editor_style'  => 'widget-company-directory-block-editor-style',
-				'style'         => 'widget-company-directory-block-style',
+				'editor_script'   => 'widget-company-directory-block-editor',
+				'editor_style'    => 'widget-company-directory-block-editor-style',
+				'style'           => 'widget-company-directory-block-style',
+				'render_callback' => 'widget_directory_render_company_list_block',
 			)
 		);
 	} else {
@@ -112,6 +113,102 @@ function widget_directory_register_blocks() {
 	}
 }
 add_action( 'init', 'widget_directory_register_blocks' );
+
+/**
+ * Render callback for the company list block.
+ *
+ * Server-side renders the company list based on block attributes.
+ *
+ * @since 1.0.0
+ * @param array $attributes Block attributes.
+ * @return string Rendered HTML.
+ */
+function widget_directory_render_company_list_block( $attributes ) {
+	$selected_companies = isset( $attributes['selectedCompanies'] ) ? $attributes['selectedCompanies'] : array();
+	$display_mode       = isset( $attributes['displayMode'] ) ? $attributes['displayMode'] : 'grid';
+	$show_rating        = isset( $attributes['showRating'] ) ? $attributes['showRating'] : true;
+	$show_benefits      = isset( $attributes['showBenefits'] ) ? $attributes['showBenefits'] : true;
+	$show_cons          = isset( $attributes['showCons'] ) ? $attributes['showCons'] : true;
+	$show_free_trial    = isset( $attributes['showFreeTrial'] ) ? $attributes['showFreeTrial'] : true;
+
+	if ( empty( $selected_companies ) ) {
+		return '<div class="company-list-empty">' . esc_html__( 'No companies selected.', 'widget-company-directory' ) . '</div>';
+	}
+
+	// Start output buffering.
+	ob_start();
+	?>
+	<div class="company-list company-list--<?php echo esc_attr( $display_mode ); ?>">
+		<?php
+		foreach ( $selected_companies as $company_id ) {
+			$company = get_post( $company_id );
+
+			if ( ! $company || 'company' !== $company->post_type ) {
+				continue;
+			}
+
+			$rating        = get_post_meta( $company_id, 'rating', true );
+			$benefits      = get_post_meta( $company_id, 'benefits', true );
+			$cons          = get_post_meta( $company_id, 'cons', true );
+			$has_free_trial = get_post_meta( $company_id, 'has_free_trial', true );
+			?>
+			<div class="company-card">
+				<div class="company-card__header">
+					<h3 class="company-card__name"><?php echo esc_html( $company->post_title ); ?></h3>
+					<?php if ( $show_rating && $rating ) : ?>
+						<div class="company-card__rating">
+							<span class="company-card__rating-stars">
+								<?php
+								$full_stars = floor( $rating / 2 );
+								for ( $i = 0; $i < $full_stars; $i++ ) {
+									echo '⭐';
+								}
+								?>
+							</span>
+							<span class="company-card__rating-number"><?php echo esc_html( $rating ); ?>/10</span>
+						</div>
+					<?php endif; ?>
+				</div>
+
+				<?php if ( $show_free_trial && $has_free_trial ) : ?>
+					<div class="company-card__badge">
+						<span class="company-card__free-trial"><?php esc_html_e( 'Free Trial Available', 'widget-company-directory' ); ?></span>
+					</div>
+				<?php endif; ?>
+
+				<div class="company-card__summary">
+					<?php echo wp_kses_post( $company->post_content ); ?>
+				</div>
+
+				<?php if ( $show_benefits && ! empty( $benefits ) && is_array( $benefits ) ) : ?>
+					<div class="company-card__benefits">
+						<h4><?php esc_html_e( 'Benefits', 'widget-company-directory' ); ?></h4>
+						<ul>
+							<?php foreach ( $benefits as $benefit ) : ?>
+								<li><?php echo esc_html( $benefit ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $show_cons && ! empty( $cons ) && is_array( $cons ) ) : ?>
+					<div class="company-card__cons">
+						<h4><?php esc_html_e( 'Cons', 'widget-company-directory' ); ?></h4>
+						<ul>
+							<?php foreach ( $cons as $con ) : ?>
+								<li><?php echo esc_html( $con ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endif; ?>
+			</div>
+			<?php
+		}
+		?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
 
 /**
  * Display admin notice when block assets haven't been built.

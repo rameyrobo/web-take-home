@@ -1,9 +1,192 @@
 /**
- * Frontend styles for the Company List block
+ * Frontend styles for Company List block
  */
 
-.wp-block-widget-directory-company-list {
-	margin: 2rem 0;
+.company-list {
+	margin: 40px 0;
+}
+
+/* Grid Layout */
+.company-list--grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 24px;
+}
+
+/* List Layout */
+.company-list--list {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* Company Card */
+.company-card {
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	padding: 24px;
+	transition: all 0.3s ease;
+}
+
+.company-card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	transform: translateY(-2px);
+}
+
+/* Header */
+.company-card__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 16px;
+	gap: 16px;
+}
+
+.company-card__name {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #1e1e1e;
+	line-height: 1.3;
+}
+
+/* Rating */
+.company-card__rating {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	flex-shrink: 0;
+}
+
+.company-card__rating-stars {
+	font-size: 16px;
+	line-height: 1;
+	margin-bottom: 4px;
+}
+
+.company-card__rating-number {
+	font-size: 14px;
+	font-weight: 600;
+	color: #666;
+}
+
+/* Badge */
+.company-card__badge {
+	margin-bottom: 16px;
+}
+
+.company-card__free-trial {
+	display: inline-block;
+	padding: 6px 12px;
+	background: #4caf50;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	border-radius: 4px;
+}
+
+/* Summary */
+.company-card__summary {
+	margin-bottom: 20px;
+	color: #444;
+	line-height: 1.6;
+	font-size: 15px;
+}
+
+/* Benefits and Cons */
+.company-card__benefits,
+.company-card__cons {
+	margin-bottom: 20px;
+}
+
+.company-card__benefits:last-child,
+.company-card__cons:last-child {
+	margin-bottom: 0;
+}
+
+.company-card__benefits h4,
+.company-card__cons h4 {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.company-card__benefits h4 {
+	color: #2e7d32;
+}
+
+.company-card__cons h4 {
+	color: #c62828;
+}
+
+.company-card__benefits ul,
+.company-card__cons ul {
+	margin: 0;
+	padding-left: 20px;
+	list-style: none;
+}
+
+.company-card__benefits ul li,
+.company-card__cons ul li {
+	margin-bottom: 8px;
+	padding-left: 24px;
+	position: relative;
+	line-height: 1.5;
+	color: #555;
+}
+
+.company-card__benefits ul li:last-child,
+.company-card__cons ul li:last-child {
+	margin-bottom: 0;
+}
+
+.company-card__benefits ul li::before {
+	content: '✓';
+	position: absolute;
+	left: 0;
+	color: #2e7d32;
+	font-weight: bold;
+	font-size: 16px;
+}
+
+.company-card__cons ul li::before {
+	content: '✗';
+	position: absolute;
+	left: 0;
+	color: #c62828;
+	font-weight: bold;
+	font-size: 16px;
+}
+
+/* Empty State */
+.company-list-empty {
+	padding: 40px 20px;
+	text-align: center;
+	background: #f9f9f9;
+	border: 2px dashed #ddd;
+	border-radius: 8px;
+	color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.company-list--grid {
+		grid-template-columns: 1fr;
+	}
+	
+	.company-card__header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	
+	.company-card__rating {
+		align-items: flex-start;
+	}
 }
 
 /* TODO: Add your company list styles here */
