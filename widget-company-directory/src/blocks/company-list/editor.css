@@ -1,21 +1,112 @@
 /**
- * Editor styles for the Company List block
+ * Editor styles for Company List block
  */
 
-.company-list-placeholder {
-	padding: 2rem;
-	background: #f0f0f1;
-	border: 1px dashed #c3c4c7;
+.company-list-editor {
+	padding: 20px;
+	background: #f9f9f9;
+	border: 1px solid #ddd;
 	border-radius: 4px;
-	text-align: center;
 }
 
-.company-list-placeholder h3 {
+.company-list-header h3 {
 	margin-top: 0;
+	margin-bottom: 8px;
+}
+
+.company-list-header .description {
+	color: #666;
+	font-size: 13px;
+	margin-bottom: 20px;
+}
+
+.company-list-loading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 40px 20px;
+	color: #666;
+}
+
+.company-list-add {
+	margin-bottom: 20px;
+}
+
+.company-list-empty {
+	padding: 40px 20px;
+	text-align: center;
+	background: #fff;
+	border: 2px dashed #ddd;
+	border-radius: 4px;
+	color: #666;
+}
+
+.company-list-selected h4 {
+	margin-top: 0;
+	margin-bottom: 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.company-list-selected .description {
+	color: #666;
+	font-size: 12px;
+	margin-bottom: 12px;
+}
+
+/* Company Item Styles */
+.company-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	margin-bottom: 8px;
+	cursor: move;
+	transition: all 0.2s ease;
+}
+
+.company-item:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	border-color: #999;
+}
+
+.company-item-drag {
+	display: flex;
+	align-items: center;
+	color: #999;
+	cursor: grab;
+}
+
+.company-item-drag:active {
+	cursor: grabbing;
+}
+
+.company-item-drag .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.company-item-content {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.company-item-content strong {
+	font-weight: 600;
 	color: #1e1e1e;
 }
 
-.company-list-placeholder p {
-	color: #757575;
-	margin: 0.5rem 0;
+.company-item-rating {
+	color: #666;
+	font-size: 13px;
+}
+
+.company-item button {
+	flex-shrink: 0;
 }

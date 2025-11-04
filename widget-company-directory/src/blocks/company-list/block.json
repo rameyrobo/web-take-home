@@ -7,15 +7,40 @@
   "category": "widgets",
   "icon": "list-view",
   "description": "Display a curated list of widget companies",
-  "keywords": ["companies", "widgets", "directory"],
+  "keywords": ["companies", "widgets", "directory", "recommended"],
   "supports": {
     "html": false,
-    "align": true
+    "align": true,
+    "alignWide": true
   },
   "attributes": {
-    "listId": {
+    "selectedCompanies": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "number"
+      }
+    },
+    "displayMode": {
       "type": "string",
-      "default": ""
+      "default": "grid",
+      "enum": ["grid", "list"]
+    },
+    "showRating": {
+      "type": "boolean",
+      "default": true
+    },
+    "showBenefits": {
+      "type": "boolean",
+      "default": true
+    },
+    "showCons": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFreeTrial": {
+      "type": "boolean",
+      "default": true
     }
   },
   "textdomain": "widget-company-directory",
